@@ -22,4 +22,14 @@
     <string name="player_controls_skip_preview">Skip preview</string>
     <string name="player_controls_skip_commercial">Skip commercial</string>
     <string name="player_controls_skip_unknown">Skip</string>
+    <string name="subtitle_timing">Subtitle timing</string>
+    <string name="subtitle_timing_decrement_large">-1000ms</string>
+    <string name="subtitle_timing_decrement">-100ms</string>
+    <string name="subtitle_timing_increment">+100ms</string>
+    <string name="subtitle_timing_increment_large">+1000ms</string>
+    <string name="subtitle_timing_reset">Reset</string>
+    <string name="subtitle_timing_hint">Positive: subtitles appear earlier, Negative: later</string>
+    <string name="subtitle_timing_mark_audio">Mark audio</string>
+    <string name="subtitle_timing_mark_subtitle">Mark subtitle</string>
+    <string name="subtitle_timing_sync_hint">Tap Mark audio when you hear the line, then Mark subtitle when it appears</string>
 </resources>

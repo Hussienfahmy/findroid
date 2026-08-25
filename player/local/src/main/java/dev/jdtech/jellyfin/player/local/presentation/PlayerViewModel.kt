@@ -102,6 +102,19 @@ constructor(
 
     var isInPictureInPictureMode: Boolean = false
 
+    private val _subtitleOffset = MutableStateFlow(0L)
+    val subtitleOffset = _subtitleOffset.asStateFlow()
+
+    fun setSubtitleOffset(offset: Long) {
+        _subtitleOffset.value = offset
+        // Negated to match the official Jellyfin client's sign convention
+        (player as? MPVPlayer)?.setSubtitleDelay(-offset)
+    }
+
+    fun isUsingMpvPlayer(): Boolean {
+        return player is MPVPlayer
+    }
+
     init {
         segmentsSkipButton = appPreferences.getValue(appPreferences.playerMediaSegmentsSkipButton)
         segmentsSkipButtonTypes =

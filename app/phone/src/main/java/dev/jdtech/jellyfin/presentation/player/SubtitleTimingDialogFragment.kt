@@ -3,8 +3,6 @@ package dev.jdtech.jellyfin.presentation.player
 import android.app.Dialog
 import android.os.Bundle
 import android.os.SystemClock
-import android.view.inputmethod.EditorInfo
-import android.widget.EditText
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.core.view.WindowCompat
@@ -28,10 +26,11 @@ class SubtitleTimingDialogFragment(private val viewModel: PlayerViewModel) : Dia
 
             val offsetText = view.findViewById<TextView>(R.id.offset_text)
             val seekBar = view.findViewById<SeekBar>(R.id.offset_seekbar)
+            val decrementLargeButton = view.findViewById<TextView>(R.id.btn_decrement_large)
             val decrementButton = view.findViewById<TextView>(R.id.btn_decrement)
             val incrementButton = view.findViewById<TextView>(R.id.btn_increment)
+            val incrementLargeButton = view.findViewById<TextView>(R.id.btn_increment_large)
             val resetButton = view.findViewById<TextView>(R.id.btn_reset)
-            val offsetInput = view.findViewById<EditText>(R.id.offset_input)
             val markAudioButton = view.findViewById<TextView>(R.id.btn_mark_audio)
             val markSubtitleButton = view.findViewById<TextView>(R.id.btn_mark_subtitle)
 
@@ -41,9 +40,6 @@ class SubtitleTimingDialogFragment(private val viewModel: PlayerViewModel) : Dia
                 viewModel.setSubtitleOffset(offset)
                 seekBar.progress = ((offset + 15000L) / 100).toInt().coerceIn(0, 300)
                 updateOffsetText(offsetText, offset)
-                if (!offsetInput.hasFocus()) {
-                    offsetInput.setText(String.format("%.1f", offset / 1000.0))
-                }
             }
 
             applyOffset(viewModel.subtitleOffset.value)
@@ -64,20 +60,11 @@ class SubtitleTimingDialogFragment(private val viewModel: PlayerViewModel) : Dia
                 }
             )
 
+            decrementLargeButton.setOnClickListener { applyOffset(viewModel.subtitleOffset.value - 1000L) }
             decrementButton.setOnClickListener { applyOffset(viewModel.subtitleOffset.value - 100L) }
             incrementButton.setOnClickListener { applyOffset(viewModel.subtitleOffset.value + 100L) }
+            incrementLargeButton.setOnClickListener { applyOffset(viewModel.subtitleOffset.value + 1000L) }
             resetButton.setOnClickListener { applyOffset(0L) }
-
-            offsetInput.setOnEditorActionListener { _, actionId, _ ->
-                if (actionId == EditorInfo.IME_ACTION_DONE) {
-                    offsetInput.text.toString().toDoubleOrNull()?.let { seconds ->
-                        applyOffset((seconds * 1000).toLong())
-                    }
-                    true
-                } else {
-                    false
-                }
-            }
 
             fun trySync() {
                 val audioMark = audioMarkMs

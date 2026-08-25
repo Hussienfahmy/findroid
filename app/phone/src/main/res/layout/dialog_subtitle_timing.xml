@@ -67,4 +67,51 @@
         android:textAppearance="@style/TextAppearance.Material3.BodySmall"
         android:textColor="?android:attr/textColorSecondary" />
 
+    <EditText
+        android:id="@+id/offset_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="@string/subtitle_timing_manual_hint"
+        android:imeOptions="actionDone"
+        android:inputType="numberSigned|numberDecimal"
+        android:singleLine="true" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:text="@string/subtitle_timing_sync_hint"
+        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+        android:textColor="?android:attr/textColorSecondary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/btn_mark_audio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="16dp"
+            android:text="@string/subtitle_timing_mark_audio"
+            android:textAppearance="@style/TextAppearance.Material3.LabelLarge" />
+
+        <TextView
+            android:id="@+id/btn_mark_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="16dp"
+            android:text="@string/subtitle_timing_mark_subtitle"
+            android:textAppearance="@style/TextAppearance.Material3.LabelLarge" />
+
+    </LinearLayout>
+
 </LinearLayout>

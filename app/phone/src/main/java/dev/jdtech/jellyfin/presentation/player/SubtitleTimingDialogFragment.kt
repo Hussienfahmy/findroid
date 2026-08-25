@@ -2,6 +2,9 @@ package dev.jdtech.jellyfin.presentation.player
 
 import android.app.Dialog
 import android.os.Bundle
+import android.os.SystemClock
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.core.view.WindowCompat
@@ -16,6 +19,9 @@ import java.lang.IllegalStateException
 
 class SubtitleTimingDialogFragment(private val viewModel: PlayerViewModel) : DialogFragment() {
 
+    private var audioMarkMs: Long? = null
+    private var subtitleMarkMs: Long? = null
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         return activity?.let { activity ->
             val view = activity.layoutInflater.inflate(R.layout.dialog_subtitle_timing, null)
@@ -25,14 +31,19 @@ class SubtitleTimingDialogFragment(private val viewModel: PlayerViewModel) : Dia
             val decrementButton = view.findViewById<TextView>(R.id.btn_decrement)
             val incrementButton = view.findViewById<TextView>(R.id.btn_increment)
             val resetButton = view.findViewById<TextView>(R.id.btn_reset)
+            val offsetInput = view.findViewById<EditText>(R.id.offset_input)
+            val markAudioButton = view.findViewById<TextView>(R.id.btn_mark_audio)
+            val markSubtitleButton = view.findViewById<TextView>(R.id.btn_mark_subtitle)
 
             seekBar.max = 300
 
             fun applyOffset(offset: Long) {
                 viewModel.setSubtitleOffset(offset)
-                val clamped = viewModel.subtitleOffset.value
-                seekBar.progress = ((clamped + 15000L) / 100).toInt()
-                updateOffsetText(offsetText, clamped)
+                seekBar.progress = ((offset + 15000L) / 100).toInt().coerceIn(0, 300)
+                updateOffsetText(offsetText, offset)
+                if (!offsetInput.hasFocus()) {
+                    offsetInput.setText(String.format("%.1f", offset / 1000.0))
+                }
             }
 
             applyOffset(viewModel.subtitleOffset.value)
@@ -56,6 +67,36 @@ class SubtitleTimingDialogFragment(private val viewModel: PlayerViewModel) : Dia
             decrementButton.setOnClickListener { applyOffset(viewModel.subtitleOffset.value - 100L) }
             incrementButton.setOnClickListener { applyOffset(viewModel.subtitleOffset.value + 100L) }
             resetButton.setOnClickListener { applyOffset(0L) }
+
+            offsetInput.setOnEditorActionListener { _, actionId, _ ->
+                if (actionId == EditorInfo.IME_ACTION_DONE) {
+                    offsetInput.text.toString().toDoubleOrNull()?.let { seconds ->
+                        applyOffset((seconds * 1000).toLong())
+                    }
+                    true
+                } else {
+                    false
+                }
+            }
+
+            fun trySync() {
+                val audioMark = audioMarkMs
+                val subtitleMark = subtitleMarkMs
+                if (audioMark != null && subtitleMark != null) {
+                    applyOffset(viewModel.subtitleOffset.value + (subtitleMark - audioMark))
+                    audioMarkMs = null
+                    subtitleMarkMs = null
+                }
+            }
+
+            markAudioButton.setOnClickListener {
+                audioMarkMs = SystemClock.elapsedRealtime()
+                trySync()
+            }
+            markSubtitleButton.setOnClickListener {
+                subtitleMarkMs = SystemClock.elapsedRealtime()
+                trySync()
+            }
 
             val builder = MaterialAlertDialogBuilder(activity)
             builder

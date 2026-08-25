@@ -106,9 +106,9 @@ constructor(
     val subtitleOffset = _subtitleOffset.asStateFlow()
 
     fun setSubtitleOffset(offset: Long) {
-        _subtitleOffset.value = offset.coerceIn(-15000L, 15000L)
+        _subtitleOffset.value = offset
         // Negated to match the official Jellyfin client's sign convention
-        (player as? MPVPlayer)?.setSubtitleDelay(-_subtitleOffset.value)
+        (player as? MPVPlayer)?.setSubtitleDelay(-offset)
     }
 
     fun isUsingMpvPlayer(): Boolean {

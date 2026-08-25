@@ -27,5 +27,8 @@
     <string name="subtitle_timing_increment">+100ms</string>
     <string name="subtitle_timing_reset">Reset</string>
     <string name="subtitle_timing_hint">Positive: subtitles appear earlier, Negative: later</string>
-    <string name="subtitle_timing_exoplayer_not_supported">Subtitle timing is only supported with MPV player. Enable MPV in settings to use this feature.</string>
+    <string name="subtitle_timing_manual_hint">Seconds</string>
+    <string name="subtitle_timing_mark_audio">Mark audio</string>
+    <string name="subtitle_timing_mark_subtitle">Mark subtitle</string>
+    <string name="subtitle_timing_sync_hint">Tap Mark audio when you hear the line, then Mark subtitle when it appears</string>
 </resources>

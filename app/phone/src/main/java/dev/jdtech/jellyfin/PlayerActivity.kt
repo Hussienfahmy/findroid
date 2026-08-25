@@ -24,7 +24,6 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.Space
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
@@ -36,7 +35,6 @@ import androidx.media3.ui.PlayerControlView
 import androidx.media3.ui.PlayerView
 import dagger.hilt.android.AndroidEntryPoint
 import dev.jdtech.jellyfin.databinding.ActivityPlayerBinding
-import dev.jdtech.jellyfin.player.local.R as PlayerR
 import dev.jdtech.jellyfin.player.local.presentation.PlayerEvents
 import dev.jdtech.jellyfin.player.local.presentation.PlayerViewModel
 import dev.jdtech.jellyfin.presentation.player.SpeedSelectionDialogFragment
@@ -138,6 +136,7 @@ class PlayerActivity : BasePlayerActivity() {
         val subtitleButton = binding.playerView.findViewById<ImageButton>(R.id.btn_subtitle)
         val subtitleTimingButton =
             binding.playerView.findViewById<ImageButton>(R.id.btn_subtitle_timing)
+        subtitleTimingButton.isVisible = viewModel.isUsingMpvPlayer()
         val speedButton = binding.playerView.findViewById<ImageButton>(R.id.btn_speed)
         skipSegmentButton = binding.playerView.findViewById(R.id.btn_skip_segment)
         val pipButton = binding.playerView.findViewById<ImageButton>(R.id.btn_pip)
@@ -317,17 +316,8 @@ class PlayerActivity : BasePlayerActivity() {
         }
 
         subtitleTimingButton.setOnClickListener {
-            if (viewModel.isUsingMpvPlayer()) {
-                SubtitleTimingDialogFragment(viewModel)
-                    .show(supportFragmentManager, "subtitletimingdialog")
-            } else {
-                Toast.makeText(
-                        this,
-                        getString(PlayerR.string.subtitle_timing_exoplayer_not_supported),
-                        Toast.LENGTH_LONG,
-                    )
-                    .show()
-            }
+            SubtitleTimingDialogFragment(viewModel)
+                .show(supportFragmentManager, "subtitletimingdialog")
         }
 
         speedButton.setOnClickListener {

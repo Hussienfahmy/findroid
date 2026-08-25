@@ -1067,6 +1067,11 @@ class MPVPlayer(
         }
     }
 
+    fun setSubtitleDelay(delayMs: Long) {
+        // sub-delay is in seconds
+        mpvLib.setPropertyDouble("sub-delay", delayMs / 1000.0)
+    }
+
     /**
      * Returns the currently active playback parameters.
      *
